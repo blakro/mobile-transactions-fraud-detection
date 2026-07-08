@@ -19,8 +19,13 @@ Notebook Python  ──►  Requêtes SQL (PostgreSQL)  ──►  Dashboard Tab
 | `momtsim_fraud_analysis.ipynb` | Notebook de nettoyage et d'analyse exploratoire (gestion des nulls, types, doublons, outliers IQR, tendances de fraude). |
 | `momtsim_business_queries.sql` | 10 requêtes métier PostgreSQL (taux de fraude, signature « vidage de compte », comptes mules, top fraudeurs…). |
 | `momtsim_sample.csv` | Échantillon stratifié de 30 000 lignes (2,5 Mo), représentatif du jeu complet — permet d'exécuter le notebook sans télécharger le fichier brut. |
+| `momtsim_dashboard.html` | Dashboard interactif autonome (Chart.js) — KPI, graphiques et table des comptes à risque. Ouvrir dans un navigateur. |
 | `TABLEAU_GUIDE.md` | Guide de construction du dashboard Tableau, feuille par feuille. |
 | `tableau/` | Extraits agrégés (quelques Ko) calculés sur le dataset complet, prêts à connecter dans Tableau. |
+
+## Dashboard
+
+Un **dashboard interactif** est fourni dans [`momtsim_dashboard.html`](momtsim_dashboard.html) : il suffit de l'ouvrir dans un navigateur (aucune installation requise). Il présente les KPI de fraude, la répartition par type de transaction et par destinataire, la chronologie volume/taux de fraude, la distribution des montants et la table des comptes « mules ». Il sert aussi de **maquette de référence** pour reconstruire le dashboard équivalent dans Tableau en suivant [`TABLEAU_GUIDE.md`](TABLEAU_GUIDE.md).
 
 ## Données
 
