@@ -29,7 +29,20 @@ Un **dashboard interactif** est fourni dans [`momtsim_dashboard.html`](momtsim_d
 
 ## Données
 
-Le fichier brut `MoMTSim_20240722202413_1000_dataset.csv` (~4,2 M lignes, ~360 Mo) **n'est pas versionné** : il dépasse la limite de 100 Mo de GitHub. Il en va de même pour les fichiers nettoyés générés par le notebook (`momtsim_cleaned.csv` / `.parquet`).
+### Où trouver le jeu de données complet
+
+Le dataset complet est publié en accès libre sur Mendeley Data :
+
+> **Synthetic Mobile Money Transaction Dataset**
+> Denish Azamuke — Publié le 29 octobre 2024, Version 2
+> DOI : [10.17632/zhj366m53p.2](https://doi.org/10.17632/zhj366m53p.2)
+> Lien : <https://data.mendeley.com/datasets/zhj366m53p/2>
+
+Ce jeu de données rassemble des enregistrements **synthétiques** de transactions mobile money, générés pour ressembler fidèlement à des données réelles en vue de l'entraînement de modèles de machine learning pour la détection de fraude financière. Il a été produit avec la plateforme **MoMTSim**, une simulation multi-agents conçue pour reproduire l'écosystème financier du mobile money. Les paramètres de la simulation s'appuient sur des données financières réelles afin de garantir le réalisme de la dynamique des transactions. La fidélité du jeu de données aux données réelles a été validée par plusieurs méthodes statistiques (somme des erreurs quadratiques, test de Kolmogorov-Smirnov, graphiques de Bland-Altman), confirmant son exactitude et son utilité pour la recherche comme pour les applications pratiques de détection de transactions frauduleuses.
+
+### Fichiers de données locaux
+
+Le fichier brut `MoMTSim_20240722202413_1000_dataset.csv` (~4,2 M lignes, ~360 Mo) **n'est pas versionné** : il dépasse la limite de 100 Mo de GitHub. Il en va de même pour les fichiers nettoyés générés par le notebook (`momtsim_cleaned.csv` / `.parquet`). Téléchargez-le depuis Mendeley (lien ci-dessus) et placez-le à la racine du dépôt pour l'utiliser à la place de l'échantillon.
 
 Le notebook détecte automatiquement la source :
 - si le fichier complet est présent à la racine du dépôt, il l'utilise ;
