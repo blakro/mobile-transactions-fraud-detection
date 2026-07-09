@@ -1,0 +1,2264 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0410.0924                               -->
+<workbook original-version='18.1' source-build='2026.1.1 (20261.26.0410.0924)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.DashboardRoundedCorners.true...DashboardRoundedCorners />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <PatternedLineMarks />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='kpi_summary' inline='true' name='federated.0jhilwp17j3x7z1ahskx31t8stpj' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='kpi_summary' name='textscan.05vebfd0uk941817dyj4517uu4ch'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='kpi_summary.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.05vebfd0uk941817dyj4517uu4ch' name='kpi_summary.csv' table='[kpi_summary#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='nb_transactions' ordinal='0' />
+            <column datatype='integer' name='nb_fraudes' ordinal='1' />
+            <column datatype='real' name='taux_fraude_pct' ordinal='2' />
+            <column datatype='real' name='montant_total' ordinal='3' />
+            <column datatype='real' name='montant_fraude' ordinal='4' />
+            <column datatype='real' name='part_montant_fraude_pct' ordinal='5' />
+            <column datatype='integer' name='nb_comptes_emetteurs' ordinal='6' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transactions</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transactions]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>nb_transactions</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_fraudes</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_fraudes]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>nb_fraudes</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>taux_fraude_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[taux_fraude_pct]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>taux_fraude_pct</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>montant_total</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[montant_total]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>montant_total</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>montant_fraude</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[montant_fraude]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>montant_fraude</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>part_montant_fraude_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[part_montant_fraude_pct]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>part_montant_fraude_pct</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_comptes_emetteurs</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_comptes_emetteurs]</local-name>
+            <parent-name>[kpi_summary.csv]</parent-name>
+            <remote-alias>nb_comptes_emetteurs</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='kpi_summary.csv' datatype='table' name='[__tableau_internal_object_id__].[kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c0,,,.0B' name='[montant_fraude]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='kpi_summary.csv' id='kpi_summary.csv_7B9C3AD6A6F9466E8315BDBAA7D71C78'>
+            <properties context=''>
+              <relation connection='textscan.05vebfd0uk941817dyj4517uu4ch' name='kpi_summary.csv' table='[kpi_summary#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='nb_transactions' ordinal='0' />
+                  <column datatype='integer' name='nb_fraudes' ordinal='1' />
+                  <column datatype='real' name='taux_fraude_pct' ordinal='2' />
+                  <column datatype='real' name='montant_total' ordinal='3' />
+                  <column datatype='real' name='montant_fraude' ordinal='4' />
+                  <column datatype='real' name='part_montant_fraude_pct' ordinal='5' />
+                  <column datatype='integer' name='nb_comptes_emetteurs' ordinal='6' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='agg_by_type' inline='true' name='federated.0qe5an81sjy7km1douhv50u2zke4' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='agg_by_type' name='textscan.01bsl8i0t74mt61ciqgia01jubsq'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='agg_by_type.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.01bsl8i0t74mt61ciqgia01jubsq' name='agg_by_type.csv' table='[agg_by_type#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='transactionType' ordinal='0' />
+            <column datatype='integer' name='nb_transactions' ordinal='1' />
+            <column datatype='integer' name='nb_fraudes' ordinal='2' />
+            <column datatype='real' name='montant_total' ordinal='3' />
+            <column datatype='real' name='taux_fraude_pct' ordinal='4' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>transactionType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[transactionType]</local-name>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias>transactionType</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transactions</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transactions]</local-name>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias>nb_transactions</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_fraudes</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_fraudes]</local-name>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias>nb_fraudes</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>montant_total</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[montant_total]</local-name>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias>montant_total</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>taux_fraude_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[taux_fraude_pct]</local-name>
+            <parent-name>[agg_by_type.csv]</parent-name>
+            <remote-alias>taux_fraude_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='agg_by_type.csv' datatype='table' name='[__tableau_internal_object_id__].[agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='agg_by_type.csv' id='agg_by_type.csv_F71328F8FCC24ECFA42A5285615570FA'>
+            <properties context=''>
+              <relation connection='textscan.01bsl8i0t74mt61ciqgia01jubsq' name='agg_by_type.csv' table='[agg_by_type#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='transactionType' ordinal='0' />
+                  <column datatype='integer' name='nb_transactions' ordinal='1' />
+                  <column datatype='integer' name='nb_fraudes' ordinal='2' />
+                  <column datatype='real' name='montant_total' ordinal='3' />
+                  <column datatype='real' name='taux_fraude_pct' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='agg_by_step' inline='true' name='federated.06mybtb1ufj22q12a85ly07lsk4a' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='agg_by_step' name='textscan.19x0glz0dizzfg14wam421lce7nu'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='agg_by_step.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.19x0glz0dizzfg14wam421lce7nu' name='agg_by_step.csv' table='[agg_by_step#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+            <column datatype='integer' name='step' ordinal='0' />
+            <column datatype='integer' name='nb_transactions' ordinal='1' />
+            <column datatype='integer' name='nb_fraudes' ordinal='2' />
+            <column datatype='real' name='montant_total' ordinal='3' />
+            <column datatype='real' name='taux_fraude_pct' ordinal='4' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;€&quot;</attribute>
+              <attribute datatype='string' name='decimal-char'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;fr_FR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+              <attribute datatype='string' name='thousands-char'>&quot; &quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>step</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[step]</local-name>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias>step</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transactions</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transactions]</local-name>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias>nb_transactions</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_fraudes</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_fraudes]</local-name>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias>nb_fraudes</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>montant_total</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[montant_total]</local-name>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias>montant_total</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>taux_fraude_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[taux_fraude_pct]</local-name>
+            <parent-name>[agg_by_step.csv]</parent-name>
+            <remote-alias>taux_fraude_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='agg_by_step.csv' datatype='table' name='[__tableau_internal_object_id__].[agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8]' role='measure' type='quantitative' />
+      <column caption='Montant Total' datatype='real' name='[montant_total]' role='measure' type='quantitative' />
+      <column caption='Nb Fraudes' datatype='integer' name='[nb_fraudes]' role='measure' type='quantitative' />
+      <column caption='Nb Transactions' datatype='integer' name='[nb_transactions]' role='measure' type='quantitative' />
+      <column caption='Step' datatype='integer' name='[step]' role='measure' type='quantitative' />
+      <column caption='Taux Fraude Pct' datatype='real' name='[taux_fraude_pct]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='agg_by_step.csv' id='agg_by_step.csv_463A4F0FF76D4CD9AEC07B37583562C8'>
+            <properties context=''>
+              <relation connection='textscan.19x0glz0dizzfg14wam421lce7nu' name='agg_by_step.csv' table='[agg_by_step#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='fr_FR'>
+                  <column datatype='integer' name='step' ordinal='0' />
+                  <column datatype='integer' name='nb_transactions' ordinal='1' />
+                  <column datatype='integer' name='nb_fraudes' ordinal='2' />
+                  <column datatype='real' name='montant_total' ordinal='3' />
+                  <column datatype='real' name='taux_fraude_pct' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='agg_by_recipient_type' inline='true' name='federated.0lhjfs01hqqo4b13xeiuc1uvw0zy' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='agg_by_recipient_type' name='textscan.0jw7lkz1x5s0jn1g91vtt1bi9bbj'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='agg_by_recipient_type.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0jw7lkz1x5s0jn1g91vtt1bi9bbj' name='agg_by_recipient_type.csv' table='[agg_by_recipient_type#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='recipient_type' ordinal='0' />
+            <column datatype='integer' name='nb_transactions' ordinal='1' />
+            <column datatype='integer' name='nb_fraudes' ordinal='2' />
+            <column datatype='real' name='taux_fraude_pct' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[agg_by_recipient_type.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recipient_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[recipient_type]</local-name>
+            <parent-name>[agg_by_recipient_type.csv]</parent-name>
+            <remote-alias>recipient_type</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transactions</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transactions]</local-name>
+            <parent-name>[agg_by_recipient_type.csv]</parent-name>
+            <remote-alias>nb_transactions</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_fraudes</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_fraudes]</local-name>
+            <parent-name>[agg_by_recipient_type.csv]</parent-name>
+            <remote-alias>nb_fraudes</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>taux_fraude_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[taux_fraude_pct]</local-name>
+            <parent-name>[agg_by_recipient_type.csv]</parent-name>
+            <remote-alias>taux_fraude_pct</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='agg_by_recipient_type.csv' datatype='table' name='[__tableau_internal_object_id__].[agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='agg_by_recipient_type.csv' id='agg_by_recipient_type.csv_213FD9951AA941DB95541FA7FFBBA85E'>
+            <properties context=''>
+              <relation connection='textscan.0jw7lkz1x5s0jn1g91vtt1bi9bbj' name='agg_by_recipient_type.csv' table='[agg_by_recipient_type#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='recipient_type' ordinal='0' />
+                  <column datatype='integer' name='nb_transactions' ordinal='1' />
+                  <column datatype='integer' name='nb_fraudes' ordinal='2' />
+                  <column datatype='real' name='taux_fraude_pct' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='agg_amount_distribution' inline='true' name='federated.12pnwji0wl509914y8zjg1ngl1qt' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='agg_amount_distribution' name='textscan.0mod6vk0lgytn8123al1i1sw7emn'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='agg_amount_distribution.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.0mod6vk0lgytn8123al1i1sw7emn' name='agg_amount_distribution.csv' table='[agg_amount_distribution#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='log_amount_bin' ordinal='0' />
+            <column datatype='integer' name='isFraud' ordinal='1' />
+            <column datatype='integer' name='nb_transactions' ordinal='2' />
+            <column datatype='string' name='tranche_montant' ordinal='3' />
+            <column datatype='string' name='statut' ordinal='4' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>log_amount_bin</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[log_amount_bin]</local-name>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias>log_amount_bin</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>isFraud</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[isFraud]</local-name>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias>isFraud</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transactions</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transactions]</local-name>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias>nb_transactions</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>tranche_montant</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[tranche_montant]</local-name>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias>tranche_montant</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>statut</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[statut]</local-name>
+            <parent-name>[agg_amount_distribution.csv]</parent-name>
+            <remote-alias>statut</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='agg_amount_distribution.csv' datatype='table' name='[__tableau_internal_object_id__].[agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C]' role='measure' type='quantitative' />
+      <column caption='Is Fraud' datatype='integer' name='[isFraud]' role='measure' type='quantitative' />
+      <column caption='Log Amount Bin' datatype='integer' name='[log_amount_bin]' role='measure' type='quantitative' />
+      <column caption='Nb Transactions' datatype='integer' name='[nb_transactions]' role='measure' type='quantitative' />
+      <column caption='Statut' datatype='string' name='[statut]' role='dimension' type='nominal' />
+      <column caption='Tranche Montant' datatype='string' name='[tranche_montant]' role='dimension' type='nominal' />
+      <column-instance column='[statut]' derivation='None' name='[none:statut:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:statut:nk]' type='palette'>
+            <map to='#8c8c8c'>
+              <bucket>&quot;Legitime&quot;</bucket>
+            </map>
+            <map to='#e4572e'>
+              <bucket>&quot;Fraude&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='agg_amount_distribution.csv' id='agg_amount_distribution.csv_9A3124E857BD435F8C68B11B5061E03C'>
+            <properties context=''>
+              <relation connection='textscan.0mod6vk0lgytn8123al1i1sw7emn' name='agg_amount_distribution.csv' table='[agg_amount_distribution#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='log_amount_bin' ordinal='0' />
+                  <column datatype='integer' name='isFraud' ordinal='1' />
+                  <column datatype='integer' name='nb_transactions' ordinal='2' />
+                  <column datatype='string' name='tranche_montant' ordinal='3' />
+                  <column datatype='string' name='statut' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='top_mule_accounts' inline='true' name='federated.1p2gbes11nv2b712mjwbs01637wg' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='top_mule_accounts' name='textscan.10lh4g00kizako17k25ly0nnvie4'>
+            <connection class='textscan' directory='C:/Users/QRVZ0717/Desktop/DS_Projects/MoMTSim_Fraud_Detection/tableau' filename='top_mule_accounts.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.10lh4g00kizako17k25ly0nnvie4' name='top_mule_accounts.csv' table='[top_mule_accounts#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='recipient' ordinal='0' />
+            <column datatype='integer' name='nb_transferts_recus' ordinal='1' />
+            <column datatype='integer' name='nb_emetteurs_distincts' ordinal='2' />
+            <column datatype='real' name='montant_total_recu' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[top_mule_accounts.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recipient</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[recipient]</local-name>
+            <parent-name>[top_mule_accounts.csv]</parent-name>
+            <remote-alias>recipient</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_transferts_recus</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_transferts_recus]</local-name>
+            <parent-name>[top_mule_accounts.csv]</parent-name>
+            <remote-alias>nb_transferts_recus</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_emetteurs_distincts</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[nb_emetteurs_distincts]</local-name>
+            <parent-name>[top_mule_accounts.csv]</parent-name>
+            <remote-alias>nb_emetteurs_distincts</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>montant_total_recu</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[montant_total_recu]</local-name>
+            <parent-name>[top_mule_accounts.csv]</parent-name>
+            <remote-alias>montant_total_recu</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='real' default-format='c#,##0,,.00M;-#,##0,,.00M' name='[Multiple Values]' role='measure' type='quantitative' />
+      <column caption='top_mule_accounts.csv' datatype='table' name='[__tableau_internal_object_id__].[top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327]' role='measure' type='quantitative' />
+      <column caption='Montant Total Recu' datatype='real' name='[montant_total_recu]' role='measure' type='quantitative' />
+      <column caption='Nb Emetteurs Distincts' datatype='integer' default-format='N' name='[nb_emetteurs_distincts]' role='measure' type='quantitative' />
+      <column caption='Nb Transferts Recus' datatype='integer' default-format='N' name='[nb_transferts_recus]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Recipient' datatype='integer' name='[recipient]' role='dimension' type='ordinal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Niger&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <object-graph>
+        <objects>
+          <object caption='top_mule_accounts.csv' id='top_mule_accounts.csv_2093301F7E394A1488AB2EFC51A89327'>
+            <properties context=''>
+              <relation connection='textscan.10lh4g00kizako17k25ly0nnvie4' name='top_mule_accounts.csv' table='[top_mule_accounts#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='recipient' ordinal='0' />
+                  <column datatype='integer' name='nb_transferts_recus' ordinal='1' />
+                  <column datatype='integer' name='nb_emetteurs_distincts' ordinal='2' />
+                  <column datatype='real' name='montant_total_recu' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Chronologie volume &amp; taux de fraude'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#ffffff' fontsize='16'>&lt;</run>
+            <run bold='true' fontalignment='1' fontcolor='#ffffff' fontsize='16'>Sheet Name</run>
+            <run bold='true' fontalignment='1' fontcolor='#ffffff' fontsize='16'>&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='agg_by_step' name='federated.06mybtb1ufj22q12a85ly07lsk4a' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06mybtb1ufj22q12a85ly07lsk4a'>
+            <column-instance column='[step]' derivation='Attribute' name='[attr:step:qk]' pivot='key' type='quantitative' />
+            <column caption='Nb Transactions' datatype='integer' name='[nb_transactions]' role='measure' type='quantitative' />
+            <column-instance column='[step]' derivation='None' name='[none:step:qk]' pivot='key' type='quantitative' />
+            <column caption='Step' datatype='integer' name='[step]' role='measure' type='quantitative' />
+            <column-instance column='[nb_transactions]' derivation='Sum' name='[sum:nb_transactions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[taux_fraude_pct]' derivation='Sum' name='[sum:taux_fraude_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='Taux Fraude Pct' datatype='real' name='[taux_fraude_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:taux_fraude_pct:qk]' field-type='quantitative' fold='true' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='color' field='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:nb_transactions:qk]' value='#4e79a7' />
+            <format attr='font-weight' field='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:nb_transactions:qk]' value='bold' />
+            <format attr='color' field='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:taux_fraude_pct:qk]' value='#f28e2b' />
+            <format attr='font-weight' field='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:taux_fraude_pct:qk]' value='bold' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.06mybtb1ufj22q12a85ly07lsk4a].[:Measure Names]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='line-interpolation' value='linear' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:nb_transactions:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.06mybtb1ufj22q12a85ly07lsk4a].[:Measure Names]' />
+              <tooltip column='[federated.06mybtb1ufj22q12a85ly07lsk4a].[attr:step:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='line-interpolation' value='linear' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:taux_fraude_pct:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.06mybtb1ufj22q12a85ly07lsk4a].[:Measure Names]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-line-pattern' value='dashed' />
+                <format attr='line-interpolation' value='linear' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:nb_transactions:qk] + [federated.06mybtb1ufj22q12a85ly07lsk4a].[sum:taux_fraude_pct:qk])</rows>
+        <cols>[federated.06mybtb1ufj22q12a85ly07lsk4a].[none:step:qk]</cols>
+      </table>
+      <simple-id uuid='{6162A23C-6255-4F5B-8C72-BECBBFC404AE}' />
+    </worksheet>
+    <worksheet name='Comptes « mules » à risque'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>Comptes recevant des transferts frauduleux de plusieurs émetteurs (signal de blanchiment)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='top_mule_accounts' name='federated.1p2gbes11nv2b712mjwbs01637wg' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1p2gbes11nv2b712mjwbs01637wg'>
+            <column caption='Montant Total Recu' datatype='real' name='[montant_total_recu]' role='measure' type='quantitative' />
+            <column caption='Nb Emetteurs Distincts' datatype='integer' default-format='N' name='[nb_emetteurs_distincts]' role='measure' type='quantitative' />
+            <column caption='Nb Transferts Recus' datatype='integer' default-format='N' name='[nb_transferts_recus]' role='measure' type='quantitative' />
+            <column-instance column='[recipient]' derivation='None' name='[none:recipient:ok]' pivot='key' type='ordinal' />
+            <column aggregation='Sum' caption='Recipient' datatype='integer' name='[recipient]' role='dimension' type='ordinal' />
+            <column-instance column='[montant_total_recu]' derivation='Sum' name='[sum:montant_total_recu:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[nb_emetteurs_distincts]' derivation='Sum' name='[sum:nb_emetteurs_distincts:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[nb_transferts_recus]' derivation='Sum' name='[sum:nb_transferts_recus:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1p2gbes11nv2b712mjwbs01637wg].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:nb_emetteurs_distincts:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:nb_transferts_recus:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:montant_total_recu:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1p2gbes11nv2b712mjwbs01637wg].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:nb_emetteurs_distincts:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:nb_transferts_recus:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:montant_total_recu:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <manual-sort column='[federated.1p2gbes11nv2b712mjwbs01637wg].[none:recipient:ok]' direction='ASC'>
+            <dictionary>
+              <bucket>4206198130985910</bucket>
+              <bucket>4964757213505788</bucket>
+              <bucket>4622785840970533</bucket>
+              <bucket>4491997041272423</bucket>
+              <bucket>4440685551370701</bucket>
+              <bucket>4304949864142099</bucket>
+              <bucket>4161523540316013</bucket>
+              <bucket>4096126748066024</bucket>
+              <bucket>4725093427582037</bucket>
+              <bucket>4681296888560390</bucket>
+              <bucket>4669780081464894</bucket>
+              <bucket>4450351876018429</bucket>
+              <bucket>4449714040607662</bucket>
+              <bucket>4315371809182048</bucket>
+              <bucket>4223575374564213</bucket>
+              <bucket>4209324993313415</bucket>
+              <bucket>4171269368256794</bucket>
+              <bucket>4122211992055341</bucket>
+              <bucket>4966917854034617</bucket>
+              <bucket>4952696880621979</bucket>
+              <bucket>4860998249204468</bucket>
+              <bucket>4850497738407742</bucket>
+              <bucket>4823870085813882</bucket>
+              <bucket>4766626118344850</bucket>
+              <bucket>4712468100722495</bucket>
+              <bucket>4608363142775295</bucket>
+              <bucket>4585263323462514</bucket>
+              <bucket>4578238092386838</bucket>
+              <bucket>4555933022649647</bucket>
+              <bucket>4503277807269897</bucket>
+              <bucket>4469318287826913</bucket>
+              <bucket>4453011647307413</bucket>
+              <bucket>4452792538990349</bucket>
+              <bucket>4449133796541944</bucket>
+              <bucket>4404431031024814</bucket>
+              <bucket>4401421466668246</bucket>
+              <bucket>4373960498362819</bucket>
+              <bucket>4333564302418681</bucket>
+              <bucket>4273544539818376</bucket>
+              <bucket>4244980635313837</bucket>
+              <bucket>4229786288918973</bucket>
+              <bucket>4179088278515111</bucket>
+              <bucket>4145190004567753</bucket>
+              <bucket>4136101652901153</bucket>
+              <bucket>4117982612488669</bucket>
+              <bucket>4110173270478112</bucket>
+              <bucket>4100382674967461</bucket>
+              <bucket>4091452510826014</bucket>
+              <bucket>4035037461696919</bucket>
+              <bucket>4018404399288998</bucket>
+              <bucket>%all%</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.1p2gbes11nv2b712mjwbs01637wg].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='142' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:montant_total_recu:qk]' />
+              <text column='[federated.1p2gbes11nv2b712mjwbs01637wg].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1p2gbes11nv2b712mjwbs01637wg].[none:recipient:ok] / [federated.1p2gbes11nv2b712mjwbs01637wg].[:Measure Names])</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{0F669B76-3F17-4019-BE6F-EAFD7A4A0932}' />
+    </worksheet>
+    <worksheet name='Distribution des montants'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>Les fraudes se logent dans les petits montants — un simple seuil ne suffit pas</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='agg_amount_distribution' name='federated.12pnwji0wl509914y8zjg1ngl1qt' />
+          </datasources>
+          <datasource-dependencies datasource='federated.12pnwji0wl509914y8zjg1ngl1qt'>
+            <column caption='Nb Transactions' datatype='integer' name='[nb_transactions]' role='measure' type='quantitative' />
+            <column-instance column='[statut]' derivation='None' name='[none:statut:nk]' pivot='key' type='nominal' />
+            <column-instance column='[tranche_montant]' derivation='None' name='[none:tranche_montant:nk]' pivot='key' type='nominal' />
+            <column caption='Statut' datatype='string' name='[statut]' role='dimension' type='nominal' />
+            <column-instance column='[nb_transactions]' derivation='Sum' name='[sum:nb_transactions:qk]' pivot='key' type='quantitative' />
+            <column caption='Tranche Montant' datatype='string' name='[tranche_montant]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.12pnwji0wl509914y8zjg1ngl1qt].[none:tranche_montant:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.12pnwji0wl509914y8zjg1ngl1qt].[sum:nb_transactions:qk]' shelf='columns' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.12pnwji0wl509914y8zjg1ngl1qt].[none:tranche_montant:nk]' value='67' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.12pnwji0wl509914y8zjg1ngl1qt].[none:statut:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.12pnwji0wl509914y8zjg1ngl1qt].[sum:nb_transactions:qk]</rows>
+        <cols>[federated.12pnwji0wl509914y8zjg1ngl1qt].[none:tranche_montant:nk]</cols>
+      </table>
+      <simple-id uuid='{32A7878E-51AD-4DF7-98EF-BFB86E9E4678}' />
+    </worksheet>
+    <worksheet name='Fraude par type de destinataire'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>La fraude ne cible jamais un agent/marchand</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='agg_by_recipient_type' name='federated.0lhjfs01hqqo4b13xeiuc1uvw0zy' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0lhjfs01hqqo4b13xeiuc1uvw0zy'>
+            <column-instance column='[recipient_type]' derivation='None' name='[none:recipient_type:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[recipient_type]' role='dimension' type='nominal' />
+            <column-instance column='[taux_fraude_pct]' derivation='Sum' name='[sum:taux_fraude_pct:qk]' pivot='key' type='quantitative' />
+            <column datatype='real' name='[taux_fraude_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[none:recipient_type:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' shelf='columns' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[none:recipient_type:nk]' value='141' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' palette='red_black_10_0' reverse='true' type='interpolated' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' />
+              <text column='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]</rows>
+        <cols>[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[none:recipient_type:nk]</cols>
+      </table>
+      <simple-id uuid='{420C7E51-0502-40CF-8F1A-40EB64A2AFFA}' />
+    </worksheet>
+    <worksheet name='Fraude par type de transaction'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#000000' fontname='Benton Sans Book'>La fraude est confinée aux TRANSFER (~89 %)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='agg_by_type' name='federated.0qe5an81sjy7km1douhv50u2zke4' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0qe5an81sjy7km1douhv50u2zke4'>
+            <column datatype='integer' name='[nb_transactions]' role='measure' type='quantitative' />
+            <column-instance column='[transactionType]' derivation='None' name='[none:transactionType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[nb_transactions]' derivation='Sum' name='[sum:nb_transactions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[taux_fraude_pct]' derivation='Sum' name='[sum:taux_fraude_pct:qk]' pivot='key' type='quantitative' />
+            <column datatype='real' name='[taux_fraude_pct]' role='measure' type='quantitative' />
+            <column datatype='string' name='[transactionType]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.0qe5an81sjy7km1douhv50u2zke4].[none:transactionType:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:nb_transactions:qk]' shelf='columns' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0qe5an81sjy7km1douhv50u2zke4].[none:transactionType:nk]' value='98' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:taux_fraude_pct:qk]' min='0.0' num-steps='10' palette='green_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:taux_fraude_pct:qk]' />
+              <tooltip column='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:nb_transactions:qk]' />
+              <text column='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:taux_fraude_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:taux_fraude_pct:qk]</rows>
+        <cols>[federated.0qe5an81sjy7km1douhv50u2zke4].[none:transactionType:nk]</cols>
+      </table>
+      <simple-id uuid='{679795F9-657F-4D98-8F9F-F1F863D4E708}' />
+    </worksheet>
+    <worksheet name='Montant frauduleux'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='2' fontcolor='#606b76'>&lt;</run>
+            <run bold='true' fontalignment='2' fontcolor='#606b76'>Sheet Name</run>
+            <run bold='true' fontalignment='2' fontcolor='#606b76'>&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='kpi_summary' name='federated.0jhilwp17j3x7z1ahskx31t8stpj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0jhilwp17j3x7z1ahskx31t8stpj'>
+            <column datatype='real' default-format='c0,,,.0B' name='[montant_fraude]' role='measure' type='quantitative' />
+            <column-instance column='[montant_fraude]' derivation='Sum' name='[sum:montant_fraude:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='title'>
+            <format attr='border-style' value='solid' />
+            <format attr='border-width' value='3' />
+            <format attr='border-color' value='#f28e2b' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:montant_fraude:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='15'>&lt;</run>
+                <run bold='true' fontsize='15'>[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:montant_fraude:qk]</run>
+                <run bold='true' fontsize='15'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{C59A02B6-C1CE-4A4D-BD54-45FC9F3F2CA2}' />
+    </worksheet>
+    <worksheet name='Part du montant frauduleux'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='2' fontcolor='#e4572e'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='kpi_summary' name='federated.0jhilwp17j3x7z1ahskx31t8stpj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0jhilwp17j3x7z1ahskx31t8stpj'>
+            <column datatype='real' name='[part_montant_fraude_pct]' role='measure' type='quantitative' />
+            <column-instance column='[part_montant_fraude_pct]' derivation='Sum' name='[sum:part_montant_fraude_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='title'>
+            <format attr='border-style' value='solid' />
+            <format attr='border-color' value='#f28e2b' />
+            <format attr='border-width' value='3' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:part_montant_fraude_pct:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='15'>&lt;</run>
+                <run bold='true' fontsize='15'>[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:part_montant_fraude_pct:qk]</run>
+                <run bold='true' fontsize='15'>&gt;%</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{7000BC8A-A2C5-43CB-8F79-47DE84B04F0F}' />
+    </worksheet>
+    <worksheet name='Taux de fraude global'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='2' fontcolor='#b6992d'>&lt;</run>
+            <run bold='true' fontalignment='2' fontcolor='#b6992d'>Sheet Name</run>
+            <run bold='true' fontalignment='2' fontcolor='#b6992d'>&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='kpi_summary' name='federated.0jhilwp17j3x7z1ahskx31t8stpj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0jhilwp17j3x7z1ahskx31t8stpj'>
+            <column-instance column='[taux_fraude_pct]' derivation='Sum' name='[sum:taux_fraude_pct:qk]' pivot='key' type='quantitative' />
+            <column datatype='real' name='[taux_fraude_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='caption'>
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='title'>
+            <format attr='border-width' value='3' />
+            <format attr='border-color' value='#f28e2b' />
+            <format attr='border-style' value='solid' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:taux_fraude_pct:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='15'>&lt;</run>
+                <run bold='true' fontsize='15'>[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:taux_fraude_pct:qk]</run>
+                <run bold='true' fontsize='15'>&gt;%</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{21B67500-C103-4C18-9E32-A34107E3E726}' />
+    </worksheet>
+    <worksheet name='Transactions frauduleuses'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='2' fontcolor='#ffc726'>&lt;</run>
+            <run bold='true' fontalignment='2' fontcolor='#ffc726'>Sheet Name</run>
+            <run bold='true' fontalignment='2' fontcolor='#ffc726'>&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='kpi_summary' name='federated.0jhilwp17j3x7z1ahskx31t8stpj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0jhilwp17j3x7z1ahskx31t8stpj'>
+            <column datatype='integer' name='[nb_fraudes]' role='measure' type='quantitative' />
+            <column-instance column='[nb_fraudes]' derivation='Sum' name='[sum:nb_fraudes:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='title'>
+            <format attr='border-color' value='#f28e2b' />
+            <format attr='border-width' value='3' />
+            <format attr='border-style' value='solid' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:nb_fraudes:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontsize='15'>&lt;</run>
+                <run bold='true' fontsize='15'>[federated.0jhilwp17j3x7z1ahskx31t8stpj].[sum:nb_fraudes:qk]</run>
+                <run bold='true' fontsize='15'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{56A83A09-A719-4474-868E-B71A438D816C}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#0055ff' fontname='Benton Sans Book' fontsize='24'>MoMTSim — Détection de Fraude Mobile Money</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='900' maxwidth='1200' minheight='900' minwidth='1200' preset-index='17' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='38' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98222' id='41' param='vert' type-v2='layout-flow' w='98666' x='667' y='889'>
+            <zone h='5222' id='42' type-v2='title' w='98666' x='667' y='889'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+                <format attr='background-color' value='#eff3e3' />
+              </zone-style>
+            </zone>
+            <zone h='93000' id='39' type-v2='layout-basic' w='98666' x='667' y='6111' />
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='6889' id='3' name='Taux de fraude global' w='21833' x='917' y='5333'>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='7000' id='5' name='Transactions frauduleuses' w='25417' x='23000' y='5333'>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='6889' id='6' name='Montant frauduleux' w='25083' x='48750' y='5444'>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='7222' id='7' name='Part du montant frauduleux' w='24583' x='74333' y='5444'>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+            <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='30444' id='16' name='Comptes « mules » à risque' w='48417' x='50833' y='68556'>
+          <zone-style>
+            <format attr='border-color' value='#b6992d' />
+            <format attr='border-style' value='solid' />
+            <format attr='border-width' value='3' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='30444' id='20' name='Distribution des montants' w='49750' x='583' y='68556'>
+          <zone-style>
+            <format attr='border-color' value='#b6992d' />
+            <format attr='border-style' value='solid' />
+            <format attr='border-width' value='3' />
+            <format attr='background-color' value='#dfedeb' />
+          </zone-style>
+        </zone>
+        <zone h='24333' id='23' name='Chronologie volume &amp; taux de fraude' w='99167' x='417' y='13111'>
+          <layout-cache minheight='199' minwidth='220' type-h='scalable' type-w='scalable' />
+          <zone-style>
+            <format attr='border-color' value='#d37295' />
+            <format attr='border-style' value='dashed' />
+            <format attr='border-width' value='3' />
+            <format attr='background-color' value='#898989' />
+          </zone-style>
+        </zone>
+        <zone h='29444' id='26' name='Fraude par type de destinataire' w='49667' x='667' y='38222'>
+          <layout-cache cell-count-w='2' minheight='162' non-cell-size-w='59' type-h='scalable' type-w='cell' />
+          <zone-style>
+            <format attr='border-color' value='#b6992d' />
+            <format attr='border-style' value='solid' />
+            <format attr='border-width' value='3' />
+            <format attr='background-color' value='#efebe8' />
+          </zone-style>
+        </zone>
+        <zone h='29444' id='29' name='Fraude par type de transaction' w='48500' x='50833' y='38222'>
+          <layout-cache cell-count-w='5' minheight='182' non-cell-size-w='59' type-h='scalable' type-w='cell' />
+          <zone-style>
+            <format attr='border-color' value='#b6992d' />
+            <format attr='border-style' value='solid' />
+            <format attr='border-width' value='3' />
+            <format attr='background-color' value='#efebe8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run bold='true' fontalignment='1' fontcolor='#0055ff' fontname='Benton Sans Book' fontsize='24'>MoMTSim — Détection de Fraude Mobile Money</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='1700' minheight='1700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='54' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98222' id='53' param='vert' type-v2='layout-flow' w='98666' x='667' y='889'>
+                <zone h='5222' id='42' type-v2='title' w='98666' x='667' y='889'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#eff3e3' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='62' h='6889' id='3' is-fixed='true' name='Taux de fraude global' w='21833' x='917' y='5333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='63' h='7000' id='5' is-fixed='true' name='Transactions frauduleuses' w='25417' x='23000' y='5333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='62' h='6889' id='6' is-fixed='true' name='Montant frauduleux' w='25083' x='48750' y='5444'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='65' h='7222' id='7' is-fixed='true' name='Part du montant frauduleux' w='24583' x='74333' y='5444'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-top-right' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-left' value='10' />
+                    <_.fcp.DashboardRoundedCorners.true...format attr='corner-radius-bottom-right' value='10' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='213' h='24333' id='23' is-fixed='true' name='Chronologie volume &amp; taux de fraude' w='99167' x='417' y='13111'>
+                  <layout-cache minheight='199' minwidth='220' type-h='scalable' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#d37295' />
+                    <format attr='border-style' value='dashed' />
+                    <format attr='border-width' value='3' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#898989' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='259' h='29444' id='26' is-fixed='true' name='Fraude par type de destinataire' w='49667' x='667' y='38222'>
+                  <layout-cache cell-count-w='2' minheight='162' non-cell-size-w='59' type-h='scalable' type-w='cell' />
+                  <zone-style>
+                    <format attr='border-color' value='#b6992d' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='3' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#efebe8' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='259' h='29444' id='29' is-fixed='true' name='Fraude par type de transaction' w='48500' x='50833' y='38222'>
+                  <layout-cache cell-count-w='5' minheight='182' non-cell-size-w='59' type-h='scalable' type-w='cell' />
+                  <zone-style>
+                    <format attr='border-color' value='#b6992d' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='3' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#efebe8' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='268' h='30444' id='20' is-fixed='true' name='Distribution des montants' w='49750' x='583' y='68556'>
+                  <zone-style>
+                    <format attr='border-color' value='#b6992d' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='3' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='268' h='30444' id='16' is-fixed='true' name='Comptes « mules » à risque' w='48417' x='50833' y='68556'>
+                  <zone-style>
+                    <format attr='border-color' value='#b6992d' />
+                    <format attr='border-style' value='solid' />
+                    <format attr='border-width' value='3' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#dfedeb' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{05A1CAF2-6A6B-49FF-BAD1-9F2BBC1543FE}' />
+    </dashboard>
+  </dashboards>
+  <windows show-side-pane='false' source-height='135'>
+    <window class='worksheet' name='Taux de fraude global'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A2F851EF-17CF-4683-879B-1CA1D1C957AC}' />
+    </window>
+    <window class='worksheet' name='Transactions frauduleuses'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3768B23E-261F-4098-BAEC-7E17748BE359}' />
+    </window>
+    <window class='worksheet' name='Montant frauduleux'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B481D2DF-8CEF-44EF-B735-F8419B3D26CA}' />
+    </window>
+    <window class='worksheet' name='Part du montant frauduleux'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{843ECF4C-0D65-45B9-9472-7912EF083465}' />
+    </window>
+    <window class='worksheet' name='Fraude par type de transaction'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.0qe5an81sjy7km1douhv50u2zke4].[sum:taux_fraude_pct:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{99648B9D-5AAA-4B55-9A35-EA0AFF4AA70E}' />
+    </window>
+    <window class='worksheet' name='Chronologie volume &amp; taux de fraude'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.06mybtb1ufj22q12a85ly07lsk4a].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F953E75D-982B-4FD0-B5C2-7FC1DC805C73}' />
+    </window>
+    <window class='worksheet' name='Fraude par type de destinataire'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.0lhjfs01hqqo4b13xeiuc1uvw0zy].[sum:taux_fraude_pct:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{BFDAFE97-262F-4DC1-99CE-8892D1E3D3B1}' />
+    </window>
+    <window class='worksheet' name='Distribution des montants'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.12pnwji0wl509914y8zjg1ngl1qt].[none:statut:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{66B904C7-41BF-4D93-9C8B-46A996AB5940}' />
+    </window>
+    <window class='worksheet' name='Comptes « mules » à risque'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1p2gbes11nv2b712mjwbs01637wg].[sum:montant_total_recu:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{96DD6058-3EAE-4BBC-9FDA-FCE4F84BA249}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Chronologie volume &amp; taux de fraude'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Comptes « mules » à risque'>
+          <zoom type='fit-width' />
+        </viewpoint>
+        <viewpoint name='Distribution des montants'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Fraude par type de destinataire'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Fraude par type de transaction'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Montant frauduleux'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Part du montant frauduleux'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Taux de fraude global'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Transactions frauduleuses'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview visible='true' />
+      <simple-id uuid='{1E1346D6-999B-46ED-BACB-2C7D3C83EB13}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Dashboard 1' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>
