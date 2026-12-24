@@ -1,6 +1,6 @@
 # Guide de construction du dashboard Tableau — Détection de Fraude MoMTSim
 
-Ce guide décrit, feuille par feuille, comment reconstruire le tableau de bord dans **Tableau Public / Desktop** à partir des extraits agrégés du dossier `tableau/`. Ces extraits sont calculés sur le jeu de données **complet** (4,2 M lignes) : les chiffres affichés sont donc réels, tout en gardant un dépôt léger et un dashboard rapide.
+Ce guide décrit, feuille par feuille, comment reconstruire le tableau de bord dans **Tableau Public / Desktop** à partir des extraits agrégés du dossier `tableau/`. Ces extraits sont calculés sur le jeu de données **complet** (4,2 M lignes) : les chiffres affichés portent donc sur toutes les transactions simulées, et pas sur l'échantillon, tout en gardant un dépôt léger et un dashboard rapide.
 
 ## Sources de données (dossier `tableau/`)
 
@@ -11,7 +11,7 @@ Ce guide décrit, feuille par feuille, comment reconstruire le tableau de bord d
 | `agg_by_step.csv` | 1 ligne / step | Chronologie volume + taux de fraude |
 | `agg_by_recipient_type.csv` | 1 ligne / type de destinataire | Fraude client vs agent/marchand |
 | `agg_amount_distribution.csv` | 1 ligne / tranche × statut | Histogramme des montants |
-| `top_mule_accounts.csv` | ≤ 50 lignes | Table des comptes « mules » à risque |
+| `top_mule_accounts.csv` | ≤ 50 lignes | Table des comptes qui reçoivent le plus de transferts frauduleux |
 
 > Connecter chaque CSV comme une source de données distincte (**Data → New Data Source → Text file**). Aucune jointure n'est nécessaire : chaque feuille utilise une seule source.
 
@@ -70,16 +70,18 @@ Histogramme empilé légitime vs fraude :
 - **Colonnes :** `tranche_montant` (trier par `log_amount_bin`)
 - **Lignes :** `nb_transactions`
 - **Color :** `statut` → Fraude = `#E4572E`, Legitime = `#8C8C8C`.
-- **Titre :** « Les fraudes se logent dans les petits montants — un simple seuil ne suffit pas »
+- **Titre :** « La fraude a deux pics : moins de 100, puis de 10 000 à 1 million »
+- **À lire :** la moitié des fraudes portent sur moins de 100, 46 % sur 10 000 à 1 million. Sous 100, la quasi-totalité des transactions sont frauduleuses : c'est un effet du simulateur.
 
-## Feuille 6 — Comptes « mules » à risque (`top_mule_accounts.csv`)
+## Feuille 6 — Comptes les plus sollicités (`top_mule_accounts.csv`)
 
-Table de détail pour l'équipe anti-fraude :
+Table de détail (l'onglet du classeur s'appelle encore « Comptes « mules » à risque ») :
 - **Lignes :** `recipient`
 - **Mesures (Text) :** `nb_emetteurs_distincts`, `nb_transferts_recus`, `montant_total_recu`
 - Trier par `nb_emetteurs_distincts` décroissant.
 - Colorer `montant_total_recu` en dégradé (Marks → Color).
-- **Titre :** « Comptes recevant des transferts frauduleux de plusieurs émetteurs (signal de blanchiment) »
+- **Titre :** « Comptes qui reçoivent le plus de transferts frauduleux (une centaine en moyenne par compte) »
+- **À lire :** un compte « mule » sert à blanchir des fonds et reçoit de l'argent de beaucoup d'émetteurs. Ici, aucun compte ne se détache : 184 à 187 transferts pour les 50 premiers, une centaine en moyenne pour les autres. Sur des données réelles, c'est l'écart à cette moyenne qu'il faudrait surveiller.
 
 ---
 
@@ -89,7 +91,7 @@ Table de détail pour l'équipe anti-fraude :
 2. Bandeau supérieur : les 4 cartes KPI (Feuille 1) côte à côte, fond anthracite `#1A1A1A`, texte blanc.
 3. Ligne centrale : Feuille 2 (fraude par type) à gauche, Feuille 4 (par destinataire) à droite.
 4. Feuille 3 (chronologie) en pleine largeur sous les KPI.
-5. Bas : Feuille 5 (distribution) à gauche, Feuille 6 (comptes mules) à droite.
+5. Bas : Feuille 5 (distribution) à gauche, Feuille 6 (comptes les plus sollicités) à droite.
 6. Ajouter un **titre** : « MoMTSim — Détection de Fraude Mobile Money » et une note de bas de page :
    *« Jeu de données simulé, rééquilibré (52,8 % de fraude) — non représentatif d'un taux réel en production. »*
 7. Facultatif : ajouter `transactionType` comme **filtre** appliqué à plusieurs feuilles (Dashboard → Use as Filter).
