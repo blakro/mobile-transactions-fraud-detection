@@ -1,0 +1,7 @@
+# Fichiers trop lourds pour GitHub, ou générés par le notebook
+MoMTSim_*_dataset.csv
+momtsim_cleaned.*
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
