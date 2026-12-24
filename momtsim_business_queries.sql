@@ -18,7 +18,8 @@ SELECT
     COUNT(*) FILTER (WHERE "isFraud" = 1)                       AS nb_transactions_frauduleuses,
     ROUND(100.0 * COUNT(*) FILTER (WHERE "isFraud" = 1) / COUNT(*), 2)      AS taux_fraude_pct,
     ROUND(SUM(amount) FILTER (WHERE "isFraud" = 1))             AS montant_total_fraude,
-    ROUND(100.0 * SUM(amount) FILTER (WHERE "isFraud" = 1) / SUM(amount), 2) AS part_montant_fraude_pct
+    -- conversion en numeric : PostgreSQL ne sait arrondir à 2 décimales que ce type
+    ROUND((100.0 * SUM(amount) FILTER (WHERE "isFraud" = 1) / SUM(amount))::numeric, 2) AS part_montant_fraude_pct
 FROM transactions;
 
 
@@ -40,19 +41,27 @@ ORDER BY taux_fraude_pct DESC;
 
 -- ================================================================
 -- QUESTION 3
--- Quelle est la signature "vidage de compte" et à quelle fréquence
--- apparaît-elle dans les fraudes ?
--- Règle métier directement transformable en alerte temps réel.
+-- Que vaut la règle « un transfert qui vide le compte est une alerte » ?
+-- Deux questions à poser à toute règle avant de l'automatiser :
+--   part des fraudes repérées : combien de fraudes attrape-t-elle ?
+--   part d'alertes justifiées : combien de clients honnêtes dérange-t-elle ?
 -- ================================================================
 SELECT
-    COUNT(*) FILTER (WHERE "isFraud" = 1)                                              AS nb_fraudes,
-    COUNT(*) FILTER (WHERE "isFraud" = 1 AND "newBalInitiator" = 0)                     AS nb_comptes_vides,
+    COUNT(*) FILTER (WHERE "isFraud" = 1)                                               AS nb_fraudes,
+    COUNT(*) FILTER (WHERE "newBalInitiator" = 0)                                       AS nb_alertes,
+    COUNT(*) FILTER (WHERE "isFraud" = 1 AND "newBalInitiator" = 0)                     AS nb_alertes_justifiees,
     ROUND(
         100.0
         * COUNT(*) FILTER (WHERE "isFraud" = 1 AND "newBalInitiator" = 0)
         / NULLIF(COUNT(*) FILTER (WHERE "isFraud" = 1), 0),
-    1) AS pct_comptes_vides
-FROM transactions;
+    1) AS pct_fraudes_reperees,
+    ROUND(
+        100.0
+        * COUNT(*) FILTER (WHERE "isFraud" = 1 AND "newBalInitiator" = 0)
+        / NULLIF(COUNT(*) FILTER (WHERE "newBalInitiator" = 0), 0),
+    1) AS pct_alertes_justifiees
+FROM transactions
+WHERE "transactionType" = 'TRANSFER';
 
 
 -- ================================================================
@@ -89,19 +98,28 @@ ORDER BY step;
 
 -- ================================================================
 -- QUESTION 6
--- Quelle est la distribution des montants, frauduleux vs légitimes ?
--- Vérifie si un simple seuil sur le montant suffirait à détecter la fraude
--- (réponse attendue : non, la médiane frauduleuse est plus basse).
+-- Le montant d'un transfert suffit-il à repérer la fraude ?
+-- Regarder par tranche, et pas seulement la médiane : la fraude a deux
+-- pics, l'un sous 100, l'autre entre 10 000 et 1 000 000.
+-- Dans l'échantillon, aucun transfert honnête ne descend sous 10 000 :
+-- un simple seuil y attrape donc une bonne moitié des fraudes. C'est un
+-- effet du simulateur, à ne pas transposer à un service réel.
 -- ================================================================
 SELECT
-    "isFraud",
-    COUNT(*)                                                    AS nb_transactions,
-    ROUND(AVG(amount))                                          AS montant_moyen,
-    ROUND(MIN(amount))                                          AS montant_min,
-    ROUND(MAX(amount))                                          AS montant_max,
-    ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount))  AS montant_median
+    CASE
+        WHEN amount < 100     THEN '1. moins de 100'
+        WHEN amount < 10000   THEN '2. de 100 à 10 000'
+        WHEN amount < 100000  THEN '3. de 10 000 à 100 000'
+        WHEN amount < 1000000 THEN '4. de 100 000 à 1 000 000'
+        ELSE                       '5. 1 000 000 et plus'
+    END                                                         AS tranche_montant,
+    COUNT(*)                                                    AS nb_transferts,
+    COUNT(*) FILTER (WHERE "isFraud" = 1)                       AS nb_fraudes,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE "isFraud" = 1) / COUNT(*), 2) AS taux_fraude_pct
 FROM transactions
-GROUP BY "isFraud";
+WHERE "transactionType" = 'TRANSFER'
+GROUP BY tranche_montant
+ORDER BY tranche_montant;
 
 
 -- ================================================================
@@ -164,19 +182,22 @@ LIMIT 15;
 
 -- ================================================================
 -- QUESTION 10
--- Quels comptes reçoivent des transferts frauduleux de plusieurs
--- initiateurs différents ?
--- Signal fort de compte "mule" utilisé pour blanchir des fonds.
+-- Quels comptes reçoivent le plus de transferts frauduleux, et se
+-- détachent-ils vraiment des autres ?
+-- Un compte « mule », qui sert à blanchir des fonds, reçoit de l'argent
+-- de beaucoup d'émetteurs. Mais ici presque tous les comptes clients sont
+-- dans ce cas : seul l'écart à la moyenne a un sens.
 -- ================================================================
 SELECT
     recipient,
     COUNT(*)                                                    AS nb_transferts_recus_frauduleux,
     COUNT(DISTINCT initiator)                                   AS nb_initiateurs_distincts,
-    ROUND(SUM(amount))                                          AS montant_total_recu
+    ROUND(SUM(amount))                                          AS montant_total_recu,
+    ROUND(AVG(COUNT(*)) OVER (), 1)                             AS moyenne_par_compte,
+    ROUND(COUNT(*) / AVG(COUNT(*)) OVER (), 1)                  AS fois_la_moyenne
 FROM transactions
 WHERE "isFraud" = 1
   AND recipient_type = 'client'
 GROUP BY recipient
-HAVING COUNT(DISTINCT initiator) > 1
 ORDER BY nb_initiateurs_distincts DESC, montant_total_recu DESC
 LIMIT 20;
