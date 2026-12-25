@@ -1,0 +1,48 @@
+name: Vérification
+
+# Rejoue le notebook sur l'échantillon, puis les 10 requêtes sur la base qu'il a remplie.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  notebook-et-sql:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: momtsim_fraud
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGDATABASE: momtsim_fraud
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Notebook sur l'échantillon
+        run: jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP" momtsim_fraud_analysis.ipynb
+
+      - name: Requêtes SQL
+        run: psql --set ON_ERROR_STOP=1 --file momtsim_business_queries.sql
